@@ -79,7 +79,7 @@ NOWNodes offers both Shared Nodes and Dedicated Nodes solution, along with free 
 
 For specific details and usage instructions, please visit the [NOWNodes official website](https://nownodes.io) and refer to the [documentation](https://documenter.getpostman.com/view/13630829/TVmFkLwy).
 
-## [BlockPi](https://blockpi.io/conflux)
+## [BlockPi](https://blockpi.io/)
 
 BlockPi is a distributed multi-chain acceleration layer. Solving the RPC requests congestion problem with infinite scalability. Their plan is to build a fully scalable RPC service network. Their vision is to build an efficient and robust Web3 infrastructure.
 
@@ -87,12 +87,24 @@ Currently BlockPi support more than 30 chains, including Conflux eSpace network.
 
 Network  | Chain ID                | RPC Endpoint URL | Explorer
 -------- | ----------------------- | ------------ |------------
-[Mainnet](#mainnet) | 1030 (0x406) | https://conflux-espace.blockpi.network/v1/rpc/public | https://evm.confluxscan.org
+Mainnet | 1030 (0x406) | https://conflux-espace.blockpi.network/v1/rpc/public | https://evm.confluxscan.org
 
 Check BlockPi's [documentation](https://docs.blockpi.io/) for more details on how to use their service.
 
+## Verify an eSpace RPC endpoint
+
+Before configuring a wallet or application with a Conflux eSpace RPC URL, verify that the endpoint returns the expected `eth_chainId` (`0x406` / `1030` for Mainnet, `0x47` / `71` for Testnet):
+
+```bash
+curl -s -X POST https://evm.confluxrpc.com \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}'
+```
+
+To compare additional Conflux RPC endpoints alongside public and third-party providers, see the [Chain.Love Conflux API directory](https://conflux.chain.love/toolbox/apis). Confirm network coverage, supported JSON-RPC methods, and rate limits in the selected provider's documentation before deploying.
+
 ## FAQs
 
-### Does Infura, Alchemy, Quick, etc. support Conflux eSpace network?
+### Does Infura, Alchemy, QuickNode, etc. support Conflux eSpace network?
 
 Currently, they don't support Conflux eSpace network. But we are working with them to support Conflux eSpace network.
